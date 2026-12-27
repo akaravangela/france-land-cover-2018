@@ -60,6 +60,6 @@ Working this way lets me learn new tools quickly and adapt to new technologies, 
 ## Notes
 
 Lake Geneva and some coastal lagoons fall outside the boundary used, so they are not included in the areas.
-The page layout was inspired by a land cover map of Benin by Mashford Mahute.
+
 
 Map by Anna Karavangela, 2026
