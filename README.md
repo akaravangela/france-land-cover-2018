@@ -11,13 +11,39 @@ Crops cover 43.5% of the country, trees 26.1% and rangeland 21.6%. Built areas c
 
 ## How I made it
 
-1. Clipped CORINE Land Cover 2018 to the national boundary.
-2. Grouped the CORINE codes into 7 classes and chose a colour for each.
-3. Added a hillshade from elevation data, blended with the colours so the mountains stand out.
-4. Calculated the area of each class with SQL, in Lambert-93 (EPSG:2154).
-5. Made the charts in LibreOffice Calc, using the same colours as the map.
-6. Built the final page in the QGIS layout editor.
+**Software:** QGIS 3.44 and LibreOffice Calc.
 
+### 1. Preparing the data
+- Loaded the CORINE Land Cover 2018 polygons for metropolitan France and worked in Lambert-93 (EPSG:2154), the official French projection, which uses metres.
+- Filtered out the sea (code 523).
+- Clipped the polygons to the national boundary, because the dataset extends slightly into neighbouring countries.
+
+### 2. Classifying the land cover
+Grouped the detailed CORINE codes into 7 classes with a CASE expression:
+
+| Class | CORINE codes |
+|---|---|
+| Trees | 311, 312, 313 |
+| Rangeland | 231, 321, 322, 323, 324 |
+| Crops | all other 2xx |
+| Built Area | 1xx |
+| Bare Ground | all other 3xx |
+| Wetlands | 4xx |
+| Water | 5xx |
+
+I removed the polygon outlines, so that small areas stay readable at 1:5,000,000.
+
+### 3. Adding the relief
+- Exported elevation data at 500 m resolution and clipped it to the boundary.
+- Styled it as a hillshade, with a sun altitude of 60° and a vertical exaggeration of 3.
+- Blended it with the colours in Multiply mode, then raised the brightness so the colours still match the legend.
+
+### 4. Calculating the areas
+- Used a SQL query to add up the polygon areas of each class, in km² and as a percentage.
+
+### 5. Charts and layout
+- Made the bar and donut charts in LibreOffice Calc, with the same colours as the map.
+- Built the A3 page in the QGIS layout editor: map, coordinates, area table, charts, legend, scale bar, north arrow and locator map.
 ## Data sources
 
 - Land cover: [CORINE Land Cover 2018](https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0), SDES / Copernicus, European Environment Agency
