@@ -39,11 +39,14 @@ I removed the polygon outlines, so that small areas stay readable at 1:5,000,000
 - Blended it with the colours in Multiply mode, then raised the brightness so the colours still match the legend.
 
 ### 4. Calculating the areas
-- Used a SQL query to add up the polygon areas of each class, in km² and as a percentage.
+- Calculated the area of each class in km² and as a percentage, with a SQL query written by an AI assistant.
 
 ### 5. Charts and layout
 - Made the bar and donut charts in LibreOffice Calc, with the same colours as the map.
 - Built the A3 page in the QGIS layout editor: map, coordinates, area table, charts, legend, scale bar, north arrow and locator map.
+- ## How I used AI
+
+This was a learning project. I worked with Claude, an AI assistant, which guided me step by step and wrote the SQL query and the classification expression. I did the work myself in QGIS and LibreOffice Calc, and checked the result at each step.
 ## Data sources
 
 - Land cover: [CORINE Land Cover 2018](https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0), SDES / Copernicus, European Environment Agency
