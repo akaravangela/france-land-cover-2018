@@ -47,6 +47,7 @@ I removed the polygon outlines, so that small areas stay readable at 1:5,000,000
 - ## How I used AI
 
 This was a learning project. I worked with Claude, an AI assistant, which guided me step by step and wrote the SQL query and the classification expression. I did the work myself in QGIS and LibreOffice Calc, and checked the result at each step.
+Working this way lets me learn new tools quickly and adapt to new technologies, while I stay responsible for the choices and the final result.
 ## Data sources
 
 - Land cover: [CORINE Land Cover 2018](https://www.statistiques.developpement-durable.gouv.fr/corine-land-cover-0), SDES / Copernicus, European Environment Agency
